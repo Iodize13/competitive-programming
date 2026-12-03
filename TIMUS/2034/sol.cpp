@@ -75,7 +75,7 @@ void bfs(int src, int n, vector<int> &dist, vector<int> &prev) {
 		// depth++;
 		// if (depth == 25) 
 		// 	break;
-		auto &[cdist, node] = q.front();
+		auto [cdist, node] = q.front();
 		q.pop();
 		// cerr << "cdist, node: " << cdist << ' ' << node << '\n';
 		if (cdist != dist[node]) { continue; }
