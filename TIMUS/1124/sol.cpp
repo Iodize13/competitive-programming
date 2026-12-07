@@ -30,13 +30,14 @@ void solve() {
 		int cur = i;
 		bool win = false;
 		int og = i;
-		// while (!win) {
-		// 	set<int> se;
-		// 	win = true;
+		set<int> se;
+		while (!win) {
+			win = true;
+			// cur = og;
 			while (!A[cur].empty()) {
 				// id[cur]--;
 				// cerr << "cur: " << cur << endl;
-				// se.insert(cur);
+				se.insert(cur);
 				int tmp = A[cur].back();
 				A[cur].pop_back();
 				// cur = A[cur][id[cur]];
@@ -45,14 +46,17 @@ void solve() {
 				cur = tmp;
 				ans++;
 			}
-		// 	for (auto &x: se) {
-		// 		if (!A[x].empty()) {
-		// 			og = cur;
-		// 			win = false;
-		// 			break;
-		// 		}
-		// 	}
-		// }
+			// cerr << "se: ";
+			for (auto &x: se) {
+				// cerr << x << ' ';
+				if (!A[x].empty()) {
+					cur = x;
+					win = false;
+					break;
+				}
+			}
+			// cerr << endl;
+		}
 		// cerr << endl;
 	}
 	cout << ans << '\n';
